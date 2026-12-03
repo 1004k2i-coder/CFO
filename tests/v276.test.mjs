@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {expensePie} from '../public/assets/js/expense-pie.js';
+test('파이그래프 비중·빈 결과·단일 분류·문자 이스케이프',()=>{const h=expensePie([['매입',75],['급여',25]]);assert.match(h,/75.0%/);assert.match(h,/25.0%/);assert.equal((h.match(/<path /g)||[]).length,2);assert.match(expensePie([]),/data-expense-empty/);assert.match(expensePie([['하나',10]]),/<circle/);assert.match(expensePie([['<img>',10]]),/&lt;img&gt;/);});

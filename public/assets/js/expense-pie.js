@@ -1,0 +1,9 @@
+import {esc,money} from './utils.js';
+const colors=['#087f8c','#3478cf','#e8a324','#9766bd','#cf5962','#3a9c77','#b17c45','#637493','#d878a6','#649dba'];
+export function expensePie(groups=[]){
+ const rows=groups.filter(([,v])=>Number.isFinite(Number(v))&&Number(v)>0),total=rows.reduce((n,[,v])=>n+Number(v),0);
+ if(!total)return '<p class="table-empty" data-expense-empty>선택한 조건에 확인완료 지출이 없어 파이그래프를 표시하지 않습니다.</p>';
+ let angle=-Math.PI/2;
+ const slices=rows.map(([name,value],i)=>{const fraction=Number(value)/total,start=angle;angle+=fraction*Math.PI*2;const color=colors[i%colors.length],title=esc(`${name}: ${money(value)} (${(fraction*100).toFixed(1)}%)`);const shape=rows.length===1?`<circle cx="160" cy="160" r="140" fill="${color}"><title>${title}</title></circle>`:`<path d="M160 160 L${160+140*Math.cos(start)} ${160+140*Math.sin(start)} A140 140 0 ${fraction>0.5?1:0} 1 ${160+140*Math.cos(angle)} ${160+140*Math.sin(angle)} Z" fill="${color}" stroke="white" stroke-width="2"><title>${title}</title></path>`;const mid=(start+angle)/2;return shape+(fraction>=0.05?`<text x="${160+95*Math.cos(mid)}" y="${160+95*Math.sin(mid)}" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="14" font-weight="700">${(fraction*100).toFixed(1)}%</text>`:'');}).join('');
+ return `<div class="expense-pie-layout" data-expense-pie><svg viewBox="0 0 320 320" role="img" aria-label="확인완료 지출 분류별 비중"><title>확인완료 지출 분류별 비중</title>${slices}</svg><div><h3>지출 비중</h3><p class="small muted">선택한 법인·연도·월·분류 기준입니다. 작은 항목의 비중은 아래 목록에서 확인하세요.</p><ul class="expense-pie-legend">${rows.map(([name,value],i)=>`<li><span class="expense-pie-dot" style="background:${colors[i%colors.length]}"></span><span>${esc(name)}</span><b>${(Number(value)/total*100).toFixed(1)}%</b><span>${money(value)}</span></li>`).join('')}</ul></div></div>`;
+}

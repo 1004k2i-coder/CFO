@@ -1,3 +1,4 @@
+import {renderTransferReview} from './transfer-review.js';
 import {bindManualBalances} from './manual-balance.js';
 import {applyBankBalance,bindAccountActions} from './account-actions.js';
 import {buildCfoAdvice,cfoAdviceHtml} from './cfo-advice.js';
@@ -228,6 +229,8 @@ function plansModal(plans,effective=[]){const year=planYear;const locked=new Set
 async function renderReports(){
   const reports=await api.listReports(activeCompany);
   document.getElementById('content').innerHTML=pageHeader('검토·보고','자금현황을 스냅샷으로 저장하고 결재자를 지정하여 순차 결재 후 보관합니다.',`<button class="btn btn-primary" id="newReport">새 보고서</button>`)+`<section class="panel"><div class="table-wrap"><table><thead><tr><th>보고서명</th><th>기간</th><th>작성자</th><th>버전</th><th>상태</th><th>결재 진행</th><th>작성일</th><th>관리</th></tr></thead><tbody>${reports.length?reports.map(r=>`<tr><td><b>${esc(r.title)}</b><div class="small muted">${esc(r.summary||'')}</div></td><td>${fmtDate(r.period_start)}~${fmtDate(r.period_end)}</td><td>${esc(r.creator?.full_name||'')}</td><td>v${r.current_version||0}</td><td>${badge(r.status)}</td><td>${(r.approval_steps||[]).sort((a,b)=>a.sequence_no-b.sequence_no).map(s=>`${s.sequence_no}. ${esc(s.approver?.full_name||'')} ${STATUS_LABELS[s.status]||s.status}`).join('<br>')||'-'}</td><td>${fmtDateTime(r.created_at)}</td><td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-report="${r.id}">열기</button>${['draft','rejected'].includes(r.status)?`<button class="btn btn-soft btn-sm" data-edit-report="${r.id}">수정</button>`:''}${r.status==='approved'?`<button class="btn btn-soft btn-sm" data-archive="${r.id}">보관</button>`:''}</div></td></tr>`).join(''):emptyRow(8)}</tbody></table></div></section>`;
+  document.getElementById('content').insertAdjacentHTML('beforeend','<section class="panel" id="transferReview"></section>');
+  await renderTransferReview(api,activeCompany);
   document.getElementById('newReport').onclick=()=>reportModal();document.querySelectorAll('[data-report]').forEach(b=>b.onclick=()=>reportDetail(b.dataset.report));document.querySelectorAll('[data-edit-report]').forEach(b=>b.onclick=()=>reportModal(reports.find(r=>r.id===b.dataset.editReport)));document.querySelectorAll('[data-archive]').forEach(b=>b.onclick=async()=>{await api.archiveReport(b.dataset.archive);toast('승인 보고서를 보관했습니다.');renderReports()});
 }
 

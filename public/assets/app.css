@@ -239,3 +239,6 @@ td input,td select{min-width:105px;border:1px solid var(--gray-300);border-radiu
 
 /* 전체 원 단위 금액이 카드 너비를 넘지 않도록 표시합니다. */
 .kpi-money{font-size:clamp(16px,1.5vw,25px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+
+/* 지출 비중 그래프와 범례 */
+.expense-pie-layout{display:grid;grid-template-columns:minmax(220px,360px) minmax(0,1fr);gap:24px;align-items:center;margin:20px 0}.expense-pie-layout svg{width:100%;max-height:360px}.expense-pie-legend{list-style:none;padding:0}.expense-pie-legend li{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0}.expense-pie-dot{display:inline-block;width:13px;height:13px;border-radius:50%;flex-shrink:0}.expense-pie-legend b{margin-left:auto}@media(max-width:700px){.expense-pie-layout{grid-template-columns:1fr}.expense-pie-layout svg{max-height:280px}}

@@ -1,6 +1,6 @@
 {
-  "version": "2.7.5",
-  "previous_version": "2.7.4",
+  "version": "2.7.6",
+  "previous_version": "2.7.5",
   "package_type": "update",
   "config_included": false,
   "sql_required": false,
@@ -27,11 +27,11 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "27375f45ed852b4fca530c7aa1ada81dde6e8fc36f87246cdcaaa39c8b5c90a1"
+      "sha256": "450a284376f65ce6d0fb5c4421f01e354946523d13a58be30928aa042171510c"
     },
     {
       "path": "UPDATE_GUIDE.md",
-      "sha256": "9729ddd46526beb9eec8e4e9ab6d8a3c73bf2ad6b229600c5cb1871027b0418f"
+      "sha256": "0ec4205c5293346215f4c5532ec3683d758fe7bbc07b7fd8a1dae2224f1e4118"
     },
     {
       "path": "docs/APPROVAL_V21.md",
@@ -67,15 +67,15 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "58296232167850de39d81896b43b5e6c4634eb471a89d0e73625bf6d7f575b3f"
+      "sha256": "3dbd5b64adf1b6df45cb065a165999da1f538ace8568c4dda9aa7f5d3dc1f0fc"
     },
     {
       "path": "package.json",
-      "sha256": "06470bb638d1e78995ae309142d67cc650229e74d1ec0d777338d44c7fdaa4a9"
+      "sha256": "0d6e5032a0d7d7749f6b9a487e6a19c4d04816836b1978fedb0bb5118b153e0d"
     },
     {
       "path": "public/assets/app.css",
-      "sha256": "538306243428f2624983035f6928bbe3d6b5b0fa251117e19f1f5102d3bcf4db"
+      "sha256": "29b7b6cdc75806b9f932e55f68b57f59e7c67e63810bf950732f643e232cb7a7"
     },
     {
       "path": "public/assets/js/account-actions.js",
@@ -91,7 +91,7 @@
     },
     {
       "path": "public/assets/js/app.js",
-      "sha256": "3b9f12ac54b9aa5e83e8436fa4a182a4c6f1ba700d75fb2fb268c0ef726bc7e7"
+      "sha256": "cd9ca070b5b10def3ab124fdd12f0cef2d76647bf9be836b1691e621e6f153e0"
     },
     {
       "path": "public/assets/js/cfo-advice.js",
@@ -99,7 +99,7 @@
     },
     {
       "path": "public/assets/js/cfo-panel.js",
-      "sha256": "f512311b111fe51aa903599c8d39a4e21fc4328ec1ddce6b4403194585158ad8"
+      "sha256": "cddcc6f8c5f7f04d9d820a0edaa69b838998729252c6a8d63e210ccd429f73bb"
     },
     {
       "path": "public/assets/js/chairman-brief.js",
@@ -120,6 +120,10 @@
     {
       "path": "public/assets/js/excel.js",
       "sha256": "98c7f10a49e1ceaf1789156edd37687ee3966c01f3bdabfaa418620bba835c11"
+    },
+    {
+      "path": "public/assets/js/expense-pie.js",
+      "sha256": "e900cfcb5382767c251cc7e1369ef86b89b1120f4f83f1df19bb239f9d993769"
     },
     {
       "path": "public/assets/js/finance.js",
@@ -154,12 +158,16 @@
       "sha256": "c7216ad89ceef0bf37067a42a9d261bf5f87f710bd9d31811eb1346fabc4ba04"
     },
     {
+      "path": "public/assets/js/transfer-review.js",
+      "sha256": "75c0295d364e2221980b08d35aa354cdf628ebcbdd6c274a7375d79e39c9e47d"
+    },
+    {
       "path": "public/assets/js/utils.js",
       "sha256": "b2668e30d2021739e6f16eb3c6f6c0d1cffcab18c9bb47b2f31a18509cb5386a"
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "90a9733dc9e8db6ed770c43739b2f2f836ce4fb758b7e263cb19a685443f3a2a"
+      "sha256": "7f7dae865c5ea25eb4336a886c78b5fcc1a8b5a469ee1940f5f11b8258888103"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -268,6 +276,10 @@
     {
       "path": "tests/v275.test.mjs",
       "sha256": "3461de85d8df59a147eb7f798533a265ea11da8167c60a87ad67a0a4322f1547"
+    },
+    {
+      "path": "tests/v276.test.mjs",
+      "sha256": "bd4ab5722709a8c1b055fa6221ae37e5d8f72fe027a937e31ab5582c43444201"
     }
   ]
 }
