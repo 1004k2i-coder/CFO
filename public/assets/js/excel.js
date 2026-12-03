@@ -54,7 +54,7 @@ export async function parseFinanceFile(file, {categories=[]}={}) {
       if(h>=0)candidates.push({kind:'legacy',name,rows:rows.slice(h)});
     }
   }
-  if(!candidates.length)throw new Error('지원하는 머리글을 찾지 못했습니다. 기업·경남·농협·신한 거래내역 또는 과거 자금계획서를 확인하세요.');
+  if(!candidates.length)throw new Error('지원하는 머리글을 찾지 못했습니다. 기업·경남·농협·신한·아이엠뱅크 거래내역 또는 과거 자금계획서를 확인하세요.');
   if(candidates.length>1)throw new Error('가져올 수 있는 시트가 여러 개입니다. 필요한 시트 하나만 별도 파일로 저장해서 올려주세요.');
   const {kind,name,rows}=candidates[0];
   if(kind==='bank')return {kind,fileHash,...await parseBankSheet(rows,{categories,sheetName:name,date1904:!!workbook.Workbook?.WBProps?.date1904})};

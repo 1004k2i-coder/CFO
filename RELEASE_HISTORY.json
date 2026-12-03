@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.7.5",
+    "date": "2026-12-03",
+    "sql_required": false,
+    "changes": [
+      "아이엠뱅크 대괄호 거래시각 및 비고 거래내용 인식",
+      "기존 은행 형식과 복사번호 파일명 호환 유지"
+    ]
+  },
+  {
     "version": "2.7.4",
     "date": "2026-11-17",
     "sql_required": false,

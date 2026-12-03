@@ -7,7 +7,7 @@ const aliases={
   inflow:['입금액','입금금액','입금','맡기신금액'],outflow:['출금액','출금금액','출금','찾으신금액','지급금액'],
   balance:['잔액','거래후잔액','거래후잔고','잔고'],
   summary:['적요','거래내용','거래종류','거래구분'],
-  counterparty:['내용','거래기록사항','상대계좌예금주명','거래내용','적요'],
+  counterparty:['내용','거래기록사항','상대계좌예금주명','거래내용','적요','비고'],
   branch:['거래점명','거래점','취급점','상대은행'],code:['입금인코드','CMS코드'],
 };
 const total=v=>/^(합계|총계|소계|총합계|입금합계|출금합계)$/.test(key(v));
@@ -19,6 +19,8 @@ export function validDate(year,month,day){
 }
 export function bankDate(value,time='',date1904=false){
   let s=clean(value);
+  // 아이엠뱅크의 날짜 뒤 대괄호 시각을 일반 거래일시로 변환합니다.
+  s=s.replace(/^(\d{4}[-./]\d{1,2}[-./]\d{1,2})\s*\[(\d{1,2}:\d{2}(?::\d{2})?)\]$/, '$1 $2');
   if(/^\d{5}(?:\.\d+)?$/.test(s))value=Number(s);
   if(typeof value==='number'){
     if(value<1||value>110000)return null;
