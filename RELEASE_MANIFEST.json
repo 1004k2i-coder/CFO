@@ -1,6 +1,6 @@
 {
-  "version": "2.8.2",
-  "previous_version": "2.8.1",
+  "version": "2.8.3",
+  "previous_version": "2.8.2",
   "package_type": "update",
   "config_included": false,
   "sql_required": false,
@@ -15,7 +15,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "02b6131da59077f2433d4dc87aa78eb30766805fe1ec82ff4a6783530989a7e9"
+      "sha256": "67c4471d1eb7f95c235a74d4540fe7b5f002d0ec9e7bb770ef575e8898a05759"
     },
     {
       "path": "HOTFIX_2_2_1.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "c86585be5b1c64730bbe3ad071523220d85cddb91aafb8aa5ced55d9e301ed4d"
+      "sha256": "7ad6aa47cc4676b10280d44ae6fa0864ae7d5a57d27ee55f2a81976a46fe8057"
     },
     {
       "path": "UPDATE_GUIDE.md",
@@ -40,6 +40,10 @@
     {
       "path": "UPDATE_V282.md",
       "sha256": "910dcd428484d68f59273b54edb27e849f47d6dd89c6ab9c8150a09a07656651"
+    },
+    {
+      "path": "UPDATE_V283.md",
+      "sha256": "08fd9cf5ca8485c57d8435e594c07a4a174a7e70c72c480a39e09ba71b223837"
     },
     {
       "path": "docs/APPROVAL_V21.md",
@@ -75,15 +79,15 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "0e3f0ec43479258785d6318d399df851ca5029ffc81e0cf621b00f4cd63674f8"
+      "sha256": "1223db1ef07b8685f585232877a97511b5ec90a1127d219ffefcf4451e6b644b"
     },
     {
       "path": "package.json",
-      "sha256": "23df57ed375fc2e9a0b72572f416bcbebc564e4959ef6a1be06604e38c4db3bc"
+      "sha256": "a7878469c1303dc59b539c3b2f0f89a0fbf1b25e36f3a5f41c383f5cf690d8f8"
     },
     {
       "path": "public/assets/app.css",
-      "sha256": "f1fd132c9672ac2f61ba65e1321286e2fbe1f630c9e1b24edc23a4ab0b57b9bb"
+      "sha256": "27539d139ee9cbbd470c72ea5e74b1890f2e9e8c2cb0ce69d68f4c11d6aa2caf"
     },
     {
       "path": "public/assets/js/account-actions.js",
@@ -99,7 +103,7 @@
     },
     {
       "path": "public/assets/js/app.js",
-      "sha256": "1d3e01cf06bcce9874bf271900c87daf3bab1566de2af0c1d561474e5f8e26f8"
+      "sha256": "027d9e5ef2684f3d3bf1802be403a128f4c1eb16f90bb91840db8a0a25d33c24"
     },
     {
       "path": "public/assets/js/balance-freshness.js",
@@ -154,6 +158,10 @@
       "sha256": "2a7d5293ec453df45a159a2dd528a0ca7db4a19ad227eaad9c2c8fd81c2572ea"
     },
     {
+      "path": "public/assets/js/liquidity-review.js",
+      "sha256": "2bd76de42e55fa149341c0d430a335b4aef4b67eab6edff77d1a046cf7680d14"
+    },
+    {
       "path": "public/assets/js/maintenance.js",
       "sha256": "4c092fe7fa2b0ddba3a97727a414d4a748224a7a8689803b640b2d608b01d8b8"
     },
@@ -187,7 +195,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "a5ccaa6528580b8117bae4900c30635b88211e507e443404bbfc190aef222e61"
+      "sha256": "571746bb6cc21377e9d83ceb744c4e36cc358871d71dec607d5441dc4412a6fe"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -268,6 +276,10 @@
     {
       "path": "tests/import.test.mjs",
       "sha256": "b15100f862fb7cf58fdd3584d28e830f26590a0793afdaffbd097feee2c23139"
+    },
+    {
+      "path": "tests/liquidity-review.test.mjs",
+      "sha256": "26b3d04af5bcc7b54df5dcc3356f2f88a8eda8f814dbdc97c9a762f85a41c74c"
     },
     {
       "path": "tests/monthly.test.mjs",
