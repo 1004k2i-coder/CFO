@@ -98,13 +98,16 @@ export function findPlanTitle(rows){
   }
   return null;
 }
-export function parsePlanSheet(rows,{sheetName=''}={}){
+export function parsePlanSheet(rows,{sheetName='',direction='all'}={}){
+  if(!['all','payment','receipt'].includes(direction))throw new Error('가져올 입금·지급 구분을 확인하세요.');
   const title=findPlanTitle(rows);if(!title||title.month<1||title.month>12)throw new Error('자금계획서 제목의 연도와 월을 확인하세요.');
   const header=rows.findIndex((r,i)=>i>title.index&&key(r[0])==='일자'&&key(r[1])==='수입내역'&&key(r[5])==='금액');
   if(header<0)throw new Error('자금계획서의 일자·수입내역·금액·지출금액 머리글을 찾을 수 없습니다.');
   let day=null;const schedules=[],warnings=[];let excluded=0;
+  const selectedDirection=direction;
   for(let i=header+1;i<rows.length;i++){
     const r=rows[i]||[];if(r.slice(0,8).every(blank))continue;
+    if(key(r[1])==='합계'&&key(r[4])==='합계'){excluded++;warnings.push(`${i+1}행 월 합계부터 아래 참고·요약표는 가져오지 않습니다.`);break;}
     if(total(r[0])||total(r[1])||total(r[4])){excluded++;continue;}
     if(key(r[0])==='일자'){excluded++;continue;}
     if(!blank(r[0])){
@@ -112,12 +115,15 @@ export function parsePlanSheet(rows,{sheetName=''}={}){
       if(!m||!validDate(title.year,title.month,day))throw new Error(`${sheetName} ${i+1}행: 일자가 올바르지 않습니다.`);
     }
     for(const [direction,descIndex,amountIndex,noteIndex] of [['receipt',1,2,3],['payment',4,5,6]]){
+      if(selectedDirection!=='all'&&selectedDirection!==direction)continue;
       const desc=clean(r[descIndex]);if(carry(desc)||total(desc)){excluded++;continue;}
       if(!desc&&blank(r[amountIndex]))continue;
       let value;try{value=amount(r[amountIndex]);}catch(e){throw new Error(`${sheetName} ${i+1}행: ${e.message}`);}
       if(value===0){excluded++;warnings.push(`${i+1}행 ${direction==='receipt'?'입금':'지급'}: 금액 없음 또는 0원으로 제외 (${desc||'내용 없음'})`);continue;}
       if(value<0)throw new Error(`${sheetName} ${i+1}행: 음수 예정금액을 확인하세요.`);
       if(!day)throw new Error(`${sheetName} ${i+1}행: 금액은 있지만 앞에 일자가 없습니다.`);
+      const mentioned=desc.match(/^(\d{1,2})일/);
+      if(mentioned&&Number(mentioned[1])!==day)warnings.push(`${i+1}행: 설명에는 ${mentioned[1]}일, 일자 열은 ${day}일입니다. 일자 열 기준으로 가져옵니다.`);
       const description=desc||`내용 미기재 (${sheetName} ${i+1}행)`;
       if(!desc)warnings.push(`${i+1}행: 금액은 있으나 내용이 없어 확인 필요로 가져옵니다.`);
       schedules.push({due_date:`${title.year}-${String(title.month).padStart(2,'0')}-${String(day).padStart(2,'0')}`,direction,counterparty:description,description,amount:value,probability:100,priority:'normal',memo:[clean(r[noteIndex]),clean(r[7]),`원본: ${sheetName} ${i+1}행`].filter(Boolean).join(' / '),source_row:i+1});

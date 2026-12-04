@@ -32,7 +32,7 @@ function excelDate(value){
 
 async function ensureXlsx(){if(!window.XLSX)await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','XLSX');return window.XLSX}
 
-export async function parseFinanceFile(file, {categories=[]}={}) {
+export async function parseFinanceFile(file, {categories=[],sheetName='',direction='all'}={}) {
   const extension=importExtension(file.name);
   if(!extension)throw new Error('엑셀(.xlsx, .xls), CSV 또는 JSON 파일을 선택하세요. 파일명 끝의 (2), (3)도 지원합니다.');
   if(extension==='json'){
@@ -45,7 +45,9 @@ export async function parseFinanceFile(file, {categories=[]}={}) {
   const buffer=await file.arrayBuffer();
   const workbook=window.XLSX.read(buffer,{type:'array',cellDates:false});
   const fileHash=await sha256(buffer),candidates=[];
-  for(const name of workbook.SheetNames){
+  if(!sheetName&&workbook.SheetNames.length>1)return {kind:'sheet_selection',sheetNames:workbook.SheetNames};
+  if(sheetName&&!workbook.SheetNames.includes(sheetName))throw new Error('선택한 시트가 없습니다.');
+  for(const name of (sheetName?[sheetName]:workbook.SheetNames)){
     const rows=sheetRows(workbook,name);
     if(findPlanTitle(rows))candidates.push({kind:'cash_plan',name,rows});
     else if(findBankHeader(rows))candidates.push({kind:'bank',name,rows});
@@ -58,7 +60,7 @@ export async function parseFinanceFile(file, {categories=[]}={}) {
   if(candidates.length>1)throw new Error('가져올 수 있는 시트가 여러 개입니다. 필요한 시트 하나만 별도 파일로 저장해서 올려주세요.');
   const {kind,name,rows}=candidates[0];
   if(kind==='bank')return {kind,fileHash,...await parseBankSheet(rows,{categories,sheetName:name,date1904:!!workbook.Workbook?.WBProps?.date1904})};
-  if(kind==='cash_plan')return {kind,fileHash,...parsePlanSheet(rows,{sheetName:name})};
+  if(kind==='cash_plan')return {kind,fileHash,...parsePlanSheet(rows,{sheetName:name,direction})};
   return {kind,fileHash,...parseLegacyRows(rows)};
 }
 

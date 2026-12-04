@@ -1,6 +1,6 @@
 {
-  "version": "2.8.3",
-  "previous_version": "2.8.2",
+  "version": "2.8.5",
+  "previous_version": "2.8.4",
   "package_type": "update",
   "config_included": false,
   "sql_required": false,
@@ -15,7 +15,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "67c4471d1eb7f95c235a74d4540fe7b5f002d0ec9e7bb770ef575e8898a05759"
+      "sha256": "fcc3596e906484b644dd4140979539ecaa282943e0a8c5e04758cd374586e911"
     },
     {
       "path": "HOTFIX_2_2_1.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "7ad6aa47cc4676b10280d44ae6fa0864ae7d5a57d27ee55f2a81976a46fe8057"
+      "sha256": "466dbbb7cac3582bf4f39ce88629c1721ac4c2f9fd9d4eb4888a776e6d530181"
     },
     {
       "path": "UPDATE_GUIDE.md",
@@ -44,6 +44,14 @@
     {
       "path": "UPDATE_V283.md",
       "sha256": "08fd9cf5ca8485c57d8435e594c07a4a174a7e70c72c480a39e09ba71b223837"
+    },
+    {
+      "path": "UPDATE_V284.md",
+      "sha256": "1fa7413de017de1b2ab4b861214c709e6b2b2e476a0710cd358d99b3dcfcc855"
+    },
+    {
+      "path": "UPDATE_V285.md",
+      "sha256": "cf15dd53a3d145f0b5d1e7a3c836541b9e7b703ba00479e872f260d8e936f98d"
     },
     {
       "path": "docs/APPROVAL_V21.md",
@@ -79,11 +87,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "1223db1ef07b8685f585232877a97511b5ec90a1127d219ffefcf4451e6b644b"
+      "sha256": "21ee6ca5a449f16f627da3a7f62ad964ab0e96eb38a968655b92754848c73deb"
     },
     {
       "path": "package.json",
-      "sha256": "a7878469c1303dc59b539c3b2f0f89a0fbf1b25e36f3a5f41c383f5cf690d8f8"
+      "sha256": "68591d37392e861f499027410c6ee48f1aa9af5ff90fded211dc6b8438bc987d"
     },
     {
       "path": "public/assets/app.css",
@@ -103,7 +111,7 @@
     },
     {
       "path": "public/assets/js/app.js",
-      "sha256": "027d9e5ef2684f3d3bf1802be403a128f4c1eb16f90bb91840db8a0a25d33c24"
+      "sha256": "13f74b79b0045c402c33403890d6b1d847811b9ef77b63b7f70afe39272240b3"
     },
     {
       "path": "public/assets/js/balance-freshness.js",
@@ -139,7 +147,7 @@
     },
     {
       "path": "public/assets/js/excel.js",
-      "sha256": "98c7f10a49e1ceaf1789156edd37687ee3966c01f3bdabfaa418620bba835c11"
+      "sha256": "d15d67bc62564e5fd21d9915bb9e7b8a48f267aec13c711bfe177d20799de374"
     },
     {
       "path": "public/assets/js/expense-pie.js",
@@ -155,7 +163,7 @@
     },
     {
       "path": "public/assets/js/import-parsers.js",
-      "sha256": "2a7d5293ec453df45a159a2dd528a0ca7db4a19ad227eaad9c2c8fd81c2572ea"
+      "sha256": "ba5bd4b1ebf19b5af912ccda0bd86c33453e835948c939a26de69229c7bfde08"
     },
     {
       "path": "public/assets/js/liquidity-review.js",
@@ -195,7 +203,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "571746bb6cc21377e9d83ceb744c4e36cc358871d71dec607d5441dc4412a6fe"
+      "sha256": "ee0a6161d416fb6ba94b1cb266306628654ae17f7f67c612438f5a21ec96a5d3"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -284,6 +292,10 @@
     {
       "path": "tests/monthly.test.mjs",
       "sha256": "6702be86dcdd0051e4de8ae168e001e3387c933297b970b413e4e3eba2337e0c"
+    },
+    {
+      "path": "tests/plan-sheet-selection.test.mjs",
+      "sha256": "d7f6d98faf1e88b3a80e4a7205a7ff2dc2acda00fd33d3446cff6d6291f61dc6"
     },
     {
       "path": "tests/security-config.test.mjs",
