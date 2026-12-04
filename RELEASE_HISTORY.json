@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.8.2",
+    "date": "2026-12-04",
+    "sql_required": false,
+    "changes": [
+      "은행 잔액 기준일 점검을 7일 초과에서 30일 초과로 변경",
+      "대표 자금 판단·CFO 보고·지출 분석의 은행 점검 기준 통일"
+    ]
+  },
+  {
     "version": "2.8.1",
     "date": "2026-12-04",
     "sql_required": false,

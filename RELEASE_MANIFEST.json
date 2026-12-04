@@ -1,6 +1,6 @@
 {
-  "version": "2.8.1",
-  "previous_version": "2.8.0",
+  "version": "2.8.2",
+  "previous_version": "2.8.1",
   "package_type": "update",
   "config_included": false,
   "sql_required": false,
@@ -27,7 +27,7 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "05cfeaff2fc3ab9a615ef98984ae78d30675e42615f9921a5856794c61f3d8cf"
+      "sha256": "c86585be5b1c64730bbe3ad071523220d85cddb91aafb8aa5ced55d9e301ed4d"
     },
     {
       "path": "UPDATE_GUIDE.md",
@@ -36,6 +36,10 @@
     {
       "path": "UPDATE_V281.md",
       "sha256": "19448090ba9e010797200804c525be7995b72ce03fa7faf86797bbca53c02422"
+    },
+    {
+      "path": "UPDATE_V282.md",
+      "sha256": "910dcd428484d68f59273b54edb27e849f47d6dd89c6ab9c8150a09a07656651"
     },
     {
       "path": "docs/APPROVAL_V21.md",
@@ -71,11 +75,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "76d943c4fffd24535c8ea4fc101992ebcaecb1614e4a45e7df974b39384f5e53"
+      "sha256": "0e3f0ec43479258785d6318d399df851ca5029ffc81e0cf621b00f4cd63674f8"
     },
     {
       "path": "package.json",
-      "sha256": "1e38e1a2a4e341e44f99d0822335e904f5ae5c7f37af92a983c77828a616e19b"
+      "sha256": "23df57ed375fc2e9a0b72572f416bcbebc564e4959ef6a1be06604e38c4db3bc"
     },
     {
       "path": "public/assets/app.css",
@@ -98,12 +102,16 @@
       "sha256": "1d3e01cf06bcce9874bf271900c87daf3bab1566de2af0c1d561474e5f8e26f8"
     },
     {
+      "path": "public/assets/js/balance-freshness.js",
+      "sha256": "dae82618ff41beae991d44d7d8614a874a38c54e8cbdc9a41761e5b6ad54681f"
+    },
+    {
       "path": "public/assets/js/cfo-advice.js",
-      "sha256": "edd9fb416fa576ab2b807b1b490fbbd19944ee7feab4d82881de2ee236c0e857"
+      "sha256": "fb9fdc058e34281807777ba896ae0afd4e3a069ac0b618c55e57b095f85db2ce"
     },
     {
       "path": "public/assets/js/cfo-panel.js",
-      "sha256": "cddcc6f8c5f7f04d9d820a0edaa69b838998729252c6a8d63e210ccd429f73bb"
+      "sha256": "06255f19b9e82e9931a6b01ee3c92d7e22ee10f7c986a8a6f25183c9f72dd56e"
     },
     {
       "path": "public/assets/js/chairman-brief.js",
@@ -119,7 +127,7 @@
     },
     {
       "path": "public/assets/js/decision.js",
-      "sha256": "41977618d20c7671eeea28232b778b68e54471c259a078ac1946df8d405daa17"
+      "sha256": "ed5949c074a9ea802e51caee6d63937252def8381dbf32b7a7071bf7d03597b7"
     },
     {
       "path": "public/assets/js/demo-data.js",
@@ -179,7 +187,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "fd16b615ff6eccdcb4be9ffa86c3d292589b1f69a7ee46882e51650cbec723c6"
+      "sha256": "a5ccaa6528580b8117bae4900c30635b88211e507e443404bbfc190aef222e61"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -240,6 +248,10 @@
     {
       "path": "supabase/UPDATE_2_7.sql",
       "sha256": "3fc8762b026e5fd8efa5d1be69334ba22ee6fe2d19b594b8d394881d7c65566d"
+    },
+    {
+      "path": "tests/balance-freshness.test.mjs",
+      "sha256": "0e93b6453cb4d2c562f2af3330b60f35297fb904aeb4d96958e4a373c7f2a699"
     },
     {
       "path": "tests/decision.test.mjs",

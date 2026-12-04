@@ -1,3 +1,4 @@
+import {bankBalanceNeedsReview} from './balance-freshness.js';
 import {chairmanBrief} from './chairman-brief.js';
 import {isoDate,addDays,toNumber,esc,money} from './utils.js';
 import {productKrwValue} from './finance.js';
@@ -16,7 +17,7 @@ export function buildCfoAdvice(data,companyId='all',today=isoDate()){
   const loans=products.filter(p=>p.product_type==='loan');
   const dueLoans=loans.filter(p=>p.maturity_date&&p.maturity_date>=today&&p.maturity_date<=end);
   const loanMaturity=dueLoans.reduce((n,p)=>n+productKrwValue(p),0);
-  const stale=accounts.filter(a=>!a.balance_as_of||a.balance_as_of.slice(0,10)<addDays(today,-7)).length;
+  const stale=accounts.filter(a=>bankBalanceNeedsReview(a.balance_as_of,today)).length;
   let running=cash,min=cash,firstShortage=cash<reserve?today:null;
   const weeks=[];
   for(let offset=0;offset<=90;offset++){
@@ -34,7 +35,7 @@ export function buildCfoAdvice(data,companyId='all',today=isoDate()){
   if(staleProducts)issues.push('예금·MMT 잔액 확인일이 오래되었거나 없는 상품 '+staleProducts+'개의 실제 잔액을 확인하세요.');
   if(!upcoming.some(s=>s.direction==='payment'))issues.push('향후 13주 지급계획이 없습니다. 급여·매입대금·세금·대출 상환일정을 입력하세요.');
   if(!upcoming.some(s=>s.direction==='receipt'))issues.push('향후 13주 입금계획이 없습니다. 회수 예정일과 입금확률을 확인하세요.');
-  if(stale)issues.push('잔액 기준일이 7일 초과 또는 미등록인 계좌 '+stale+'개를 대조하세요.');
+  if(stale)issues.push('잔액 기준일이 30일 초과 또는 미등록인 계좌 '+stale+'개를 대조하세요.');
   if(reserve<=0)issues.push('필수보유현금 기준이 0원입니다. 운영자금 기준을 설정하세요.');
   if(loans.some(p=>!p.maturity_date))issues.push('만기일이 없는 대출이 있습니다. 상환·차환 일정을 확인하세요.');
   const shortage=Math.max(0,reserve-min);

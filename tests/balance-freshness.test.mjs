@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {bankBalanceNeedsReview} from '../public/assets/js/balance-freshness.js';
+test('은행 잔액은 30일 경계 포함, 31일부터 점검하며 날짜 누락·오류 확인',()=>{for(const d of ['2026-12-04','2026-11-26','2026-11-04'])assert.equal(bankBalanceNeedsReview(d,'2026-12-04'),false);for(const d of ['2026-11-03',null,'날짜오류'])assert.equal(bankBalanceNeedsReview(d,'2026-12-04'),true);});

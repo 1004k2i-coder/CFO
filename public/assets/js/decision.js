@@ -1,3 +1,4 @@
+import {bankBalanceNeedsReview} from './balance-freshness.js';
 import {addDays,isoDate,toNumber,esc,money,fmtDate} from './utils.js';
 import {productKrwValue} from './finance.js';
 export function decisionMetrics(data,companyId='all',today=isoDate(),delay=14,extra=10){
@@ -12,9 +13,9 @@ export function decisionMetrics(data,companyId='all',today=isoDate(),delay=14,ex
  const sum=(a)=>a.reduce((n,x)=>n+toNumber(x.amount),0),weighted=x=>toNumber(x.amount)*toNumber(x.probability??100)/100;
  const forecast=(stress=false)=>{let balance=cash,min=cash,first=cash<reserve?today:null;const points=[{date:today,balance:cash}];for(let d=0;d<=90;d++){const day=addDays(today,d);for(const x of receipts)if((stress?addDays(x.due_date,delay):x.due_date)===day)balance+=weighted(x);for(const x of payments)if(x.due_date===day)balance-=toNumber(x.amount)*(stress?1+extra/100:1);min=Math.min(min,balance);if(!first&&balance<reserve)first=day;points.push({date:day,balance});}return {points,min,first,ending:balance,shortage:Math.max(0,reserve-min)};};
  const base=forecast(),stress=forecast(true),issues=[];if(companyId==='all'&&new Set(accounts.map(x=>x.company_id)).size>1)issues.push('합산 여유가 개별 법인의 지급 능력을 뜻하지 않습니다. 법인별로도 조회하세요.');
- const stale=accounts.filter(x=>!x.balance_as_of||!Number.isFinite(Date.parse(x.balance_as_of))||x.balance_as_of.slice(0,10)<addDays(today,-7)).length;
+ const stale=accounts.filter(x=>bankBalanceNeedsReview(x.balance_as_of,today)).length;
  const staleProducts=nonLoans.filter(x=>!x.balance_as_of||!Number.isFinite(Date.parse(x.balance_as_of))||x.balance_as_of.slice(0,10)<addDays(today,-7)).length;
- if(!accounts.length)issues.push('은행 계좌가 등록되지 않았습니다.');if(stale)issues.push(`은행 잔액 ${stale}개를 최신 기준으로 확인하세요.`);if(staleProducts)issues.push(`MMT·예금 ${staleProducts}개의 실제 잔액을 확인하세요.`);
+ if(!accounts.length)issues.push('은행 계좌가 등록되지 않았습니다.');if(stale)issues.push(`은행 잔액 ${stale}개: 기준일 30일 초과 또는 기준일 누락·오류를 확인하세요.`);if(staleProducts)issues.push(`MMT·예금 ${staleProducts}개의 실제 잔액을 확인하세요.`);
  if(!receipts.length)issues.push('향후 13주 입금 계획이 없습니다.');if(!payments.length)issues.push('향후 13주 지급 계획이 없습니다.');if(reserve<=0)issues.push('필수보유현금 기준을 입력하세요.');if(overdue.length)issues.push(`기한이 지난 미완료 일정 ${overdue.length}건의 날짜·처리 여부를 정리하세요.`);
  const dueLoans=products.filter(x=>x.product_type==='loan'&&x.maturity_date>=today&&x.maturity_date<=end);if(dueLoans.length)issues.push(`13주 내 만기 대출 ${dueLoans.length}건: 상환·차환 계획을 확인하세요. 전망에 자동 차감하지 않습니다.`);
  const grouped=new Map();for(const x of receipts){const k=x.counterparty||'거래처 미입력';grouped.set(k,(grouped.get(k)||0)+weighted(x));}const top=[...grouped].sort((a,b)=>b[1]-a[1])[0];const receiptTotal=receipts.reduce((n,x)=>n+weighted(x),0);
