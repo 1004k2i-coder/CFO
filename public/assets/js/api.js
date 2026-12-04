@@ -134,6 +134,13 @@ export class FinanceAPI {
     return rows;
   }
   async countOverdue(companyId){const today=isoDate();if(this.demo)return this.demoData.schedules.filter(x=>(companyId==='all'||x.company_id===companyId)&&x.due_date<today&&!['matched','completed','cancelled'].includes(x.status)).length;let q=this.client.from('schedules').select('*',{count:'exact',head:true}).lt('due_date',today).not('status','in','("matched","completed","cancelled")');q=this._companyFilter(q,companyId);const {count,error}=await q;if(error)throw error;return count||0;}
+  async setScheduleStatus(row,status){
+    if(!['planned','completed'].includes(status)||!row.id||row.matched_transaction_id||!['planned','overdue','completed'].includes(row.status))throw Error('연결된 일정 또는 변경할 수 없는 상태입니다. 새로 조회하세요.');
+    if(this.demo){const item=this.demoData.schedules.find(x=>x.id===row.id&&x.status===row.status&&!x.matched_transaction_id);if(!item)throw Error('일정이 변경되었습니다. 새로 조회하세요.');item.status=status;demoSave(this.demoData);return item;}
+    const {data:{user}}=await this.client.auth.getUser();
+    const {data,error}=await this.client.from('schedules').update({status,updated_by:user?.id}).eq('id',row.id).eq('company_id',row.company_id).eq('status',row.status).is('matched_transaction_id',null).select('id,status');
+    if(error)throw error;if(!data?.length)throw Error('권한이 없거나 다른 사용자가 일정을 변경했습니다. 새로 조회하세요.');return data[0];
+  }
   async saveSchedule(row){
     if(this.demo){const r={...row,id:row.id||uid(),status:row.status||'planned'};const i=this.demoData.schedules.findIndex(x=>x.id===r.id);if(i>=0)this.demoData.schedules[i]=r;else this.demoData.schedules.push(r);demoSave(this.demoData);return r;}
     const {data:{user}}=await this.client.auth.getUser();const fields=['id','company_id','direction','due_date','counterparty','description','amount','probability','priority','status','owner_id','recurring_rule','matched_transaction_id','source','memo'];const payload={...Object.fromEntries(fields.filter(k=>Object.hasOwn(row,k)).map(k=>[k,row[k]])),updated_by:user?.id};if(!row.id)payload.created_by=user?.id;const {data,error}=await this.client.from('schedules').upsert(payload).select().single();if(error)throw error;return data;

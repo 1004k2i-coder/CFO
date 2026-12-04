@@ -1,6 +1,6 @@
 {
-  "version": "2.8.0",
-  "previous_version": "2.7.6",
+  "version": "2.8.1",
+  "previous_version": "2.8.0",
   "package_type": "update",
   "config_included": false,
   "sql_required": false,
@@ -27,11 +27,15 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "4fe4881a43cbbeb8278aed4393eb0d76334dd534d5734e5b8b1dc0d73ac50227"
+      "sha256": "05cfeaff2fc3ab9a615ef98984ae78d30675e42615f9921a5856794c61f3d8cf"
     },
     {
       "path": "UPDATE_GUIDE.md",
       "sha256": "47afe62bde67f49607215e856d4d48c0bc3df57533dd7e3ca72ceddb5bf6dadb"
+    },
+    {
+      "path": "UPDATE_V281.md",
+      "sha256": "19448090ba9e010797200804c525be7995b72ce03fa7faf86797bbca53c02422"
     },
     {
       "path": "docs/APPROVAL_V21.md",
@@ -67,11 +71,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "a38a0767853282c30a89f24652e7954da10f14278c1bb595720c389948f09af2"
+      "sha256": "76d943c4fffd24535c8ea4fc101992ebcaecb1614e4a45e7df974b39384f5e53"
     },
     {
       "path": "package.json",
-      "sha256": "dce5992c7fd3ebc153231aa7c7a85faad31eb32ebd0ea358fe647a6a8f8249c0"
+      "sha256": "1e38e1a2a4e341e44f99d0822335e904f5ae5c7f37af92a983c77828a616e19b"
     },
     {
       "path": "public/assets/app.css",
@@ -87,11 +91,11 @@
     },
     {
       "path": "public/assets/js/api.js",
-      "sha256": "b6882de9d67b6e97b3757157ef54291040fe6c5739f68ab78d9c71fbed5032aa"
+      "sha256": "5adbd2995a2d8acbfda7367f261a956415bbad7907154e4e69e6ceae7a1b4c52"
     },
     {
       "path": "public/assets/js/app.js",
-      "sha256": "cd9130f4f265ac2fab4d58dd447c71b735a768fe1d78561a500d01d76f33f00d"
+      "sha256": "1d3e01cf06bcce9874bf271900c87daf3bab1566de2af0c1d561474e5f8e26f8"
     },
     {
       "path": "public/assets/js/cfo-advice.js",
@@ -175,7 +179,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "4551b0e0499654555bc01a77abfb3d3fe9d85cb565023fabe5e019d7ef3ecba0"
+      "sha256": "fd16b615ff6eccdcb4be9ffa86c3d292589b1f69a7ee46882e51650cbec723c6"
     },
     {
       "path": "public/icons/icon-192.svg",
