@@ -159,6 +159,17 @@ export class FinanceAPI {
     }
     return {inserted,duplicates};
   }
+  async verifyScheduleImport(rows){
+    const expected=new Map(rows.map(r=>[r.id,r]));const found=[];
+    if(this.demo)found.push(...this.demoData.schedules.filter(r=>expected.has(r.id)));
+    else for(const ids of chunk([...expected.keys()],100)){
+      const {data,error}=await this.client.from('schedules').select('id,company_id,due_date,direction,amount,status').in('id',ids);
+      if(error)throw new Error('저장 후 조회 확인에 실패했습니다. 일부 또는 전체가 저장되었을 수 있습니다. '+error.message);
+      found.push(...(data||[]));
+    }
+    const valid=found.filter(r=>{const e=expected.get(r.id);return e&&e.company_id===r.company_id&&e.due_date===r.due_date&&e.direction===r.direction&&Number(e.amount)===Number(r.amount);});
+    return {expected:expected.size,verified:new Set(valid.map(r=>r.id)).size};
+  }
   async deleteSchedule(id){if(this.demo){this.demoData.schedules=this.demoData.schedules.filter(x=>x.id!==id);demoSave(this.demoData);return;}const {error}=await this.client.from('schedules').delete().eq('id',id);if(error)throw error;}
 
   async getExchangeRates(){if(this.demo)return {base:'KRW',updated_at:new Date().toISOString(),rates:{USD:1380,EUR:1490,JPY:9.2,CNY:190,THB:40}};return callFunction(this.runtime,'exchange-rates',{method:'GET'});}

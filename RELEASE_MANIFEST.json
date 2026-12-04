@@ -1,6 +1,6 @@
 {
-  "version": "2.8.6",
-  "previous_version": "2.8.5",
+  "version": "2.8.7",
+  "previous_version": "2.8.6",
   "package_type": "update",
   "config_included": false,
   "sql_required": false,
@@ -27,7 +27,7 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "da09be2827bdf5c459254ae207b2748555ae0cc038ac2d1de593782ae4c8129b"
+      "sha256": "520dd12a0038a791046d7cbcec730fbfd993ca2db57f6ac7ebbbbe0cd54b0a84"
     },
     {
       "path": "UPDATE_GUIDE.md",
@@ -56,6 +56,10 @@
     {
       "path": "UPDATE_V286.md",
       "sha256": "288d0c4e558b902a99141cdb7924ade49df41b81736cba56b73d63c11d0e215a"
+    },
+    {
+      "path": "UPDATE_V287.md",
+      "sha256": "085e862432877d61ac025618a78c7b1606a2030d5def2e7fd4f18eb3998795c0"
     },
     {
       "path": "docs/APPROVAL_V21.md",
@@ -91,11 +95,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "aa4de82ca746e960eefbc065f73557965cb647adf2382bbccc03c552bdb360fe"
+      "sha256": "1aa037cbf9bdff361490d495467c491c22c675b73f4a6bba6b1a2d869392cbab"
     },
     {
       "path": "package.json",
-      "sha256": "9cd2aa1bcea205ae5303b2009369c9b6a2fc01a713e381ced50f7bd03165097c"
+      "sha256": "76e8328a782009b68cd22ae3c9e558e68a238f1a7fe35b20bb33162ac8468344"
     },
     {
       "path": "public/assets/app.css",
@@ -111,11 +115,11 @@
     },
     {
       "path": "public/assets/js/api.js",
-      "sha256": "5adbd2995a2d8acbfda7367f261a956415bbad7907154e4e69e6ceae7a1b4c52"
+      "sha256": "b9e3ab7155720bb1809d273afd71a99d6c6ea25fe5eefc4c9ad0718c104ad324"
     },
     {
       "path": "public/assets/js/app.js",
-      "sha256": "e40dde0ba5914e00cd9dad2de31b53d39ccd01bcba9ef3acb0315abaff40f3e8"
+      "sha256": "cfcb59891fa4cdab6b126f2a613353f3ea935483b9ab40cfce56b04da5614fcf"
     },
     {
       "path": "public/assets/js/balance-freshness.js",
@@ -207,7 +211,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "d182606dbb3fea7b42ce01e98e944b47c8e52e482ceebf9b051cc4071dba6457"
+      "sha256": "b0e62b9e88bb249cdc54bdb83ac75e2136ee8709db35a20fc6da4575d520222d"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -300,6 +304,10 @@
     {
       "path": "tests/plan-sheet-selection.test.mjs",
       "sha256": "d7f6d98faf1e88b3a80e4a7205a7ff2dc2acda00fd33d3446cff6d6291f61dc6"
+    },
+    {
+      "path": "tests/schedule-verification.test.mjs",
+      "sha256": "ea11f1492719eaa8d522e34cef5957be632a216176f7738824dfaaf8812b00bd"
     },
     {
       "path": "tests/security-config.test.mjs",

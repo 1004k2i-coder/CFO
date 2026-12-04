@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.8.7",
+    "date": "2026-12-04",
+    "sql_required": false,
+    "changes": [
+      "예정 업로드 후 대상 법인·기간·전체 상태로 이동",
+      "저장 후 DB 재조회 검증 및 확인 건수 표시"
+    ]
+  },
+  {
     "version": "2.8.6",
     "date": "2026-12-04",
     "sql_required": false,

@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {FinanceAPI} from '../public/assets/js/api.js';
+const row={id:'1',company_id:'a',due_date:'2026-12-30',direction:'receipt',amount:100};
+test('저장 재조회는 누락·다른 법인·금액 변경을 정상 확인으로 처리하지 않는다',async()=>{for(const [saved,count] of [[row,1],[{...row,company_id:'b'},0],[{...row,amount:50},0],[{...row,id:'2'},0]]){const api=Object.create(FinanceAPI.prototype);api.demo=false;api.client={from:()=>({select:()=>({in:async()=>({data:[saved],error:null})})})};assert.deepEqual(await api.verifyScheduleImport([row]),{expected:1,verified:count});}});
+test('저장 후 조회 오류는 성공으로 처리하지 않는다',async()=>{const api=Object.create(FinanceAPI.prototype);api.client={from:()=>({select:()=>({in:async()=>({error:{message:'조회 불가'}})})})};await assert.rejects(()=>api.verifyScheduleImport([row]),/저장 후 조회/);});
