@@ -1,3 +1,5 @@
+import {renderDecision} from './decision.js';
+import {openPasteSchedules} from './paste-schedules.js';
 import {renderTransferReview} from './transfer-review.js';
 import {bindManualBalances} from './manual-balance.js';
 import {applyBankBalance,bindAccountActions} from './account-actions.js';
@@ -27,7 +29,7 @@ let pendingFile=null,pendingParsed=null,recoveryMode=false,importing=false,sched
 const NAV=[
   ['home','⌂','오늘 할 일'],['bank_upload','⇧','은행자료 올리기'],['transactions','✓','확인할 거래'],
   ['schedules','◷','입금·지급 예정'],['accounts','▣','계좌·대출·예금'],['reports','▤','검토·보고'],
-  ['approvals','☑','결재함'],['dashboard','▥','경영 대시보드'],['timeline','', '30일 주요 일정'],['audit','↺','변경 이력'],['admin','⚙','관리자 설정']
+  ['approvals','☑','결재함'],['decision','','대표 자금 판단'],['dashboard','▥','경영 대시보드'],['timeline','', '30일 주요 일정'],['audit','↺','변경 이력'],['admin','⚙','관리자 설정']
 ];
 const ROLE_PAGES={
   admin:NAV.map(x=>x[0]),
@@ -40,7 +42,7 @@ const ROLE_PAGES={
 };
 
 function canPage(page){
-  if(page==='timeline')return canPage('dashboard');
+  if(page==='decision'||page==='timeline')return canPage('dashboard');
   if(profile?.role==='admin')return true;
   const explicit=assignments.filter(a=>a.module_code===page&&(a.company_id===null||a.company_id===activeCompany));
   if(explicit.length)return explicit.some(a=>a.can_view);
@@ -87,6 +89,7 @@ async function enterApp(){
   const allowed=new Set(memberships.map(m=>m.company_id));
   if(profile.role!=='admin')companies=companies.filter(c=>allowed.has(c.id));
   activeCompany=profile.default_company_id&&companies.some(c=>c.id===profile.default_company_id)?profile.default_company_id:(companies.length===1?companies[0].id:'all');
+  if(profile.role==='executive'&&currentPage==='home')currentPage='decision';
   if(!canPage(currentPage))currentPage='home';
   renderShell();await navigate(currentPage);
 }
@@ -104,7 +107,7 @@ async function navigate(page){
   if(!canPage(page)){toast('해당 메뉴 권한이 없습니다.','error');return}
   currentPage=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('sidebar')?.classList.remove('open');
   destroyAll();showLoading('자료를 불러오는 중...');
-  try{const renderers={home:renderHome,bank_upload:renderUpload,transactions:renderTransactions,schedules:renderSchedules,accounts:renderAccounts,reports:renderReports,approvals:renderApprovals,dashboard:renderDashboard,timeline:renderTimeline,audit:renderAudit,admin:renderAdmin};await renderers[page]();}
+  try{const renderers={decision:()=>renderDecision(api,activeCompany),home:renderHome,bank_upload:renderUpload,transactions:renderTransactions,schedules:renderSchedules,accounts:renderAccounts,reports:renderReports,approvals:renderApprovals,dashboard:renderDashboard,timeline:renderTimeline,audit:renderAudit,admin:renderAdmin};await renderers[page]();}
   catch(e){document.getElementById('content').innerHTML=pageHeader('오류')+`<div class="panel"><div class="negative">${esc(e.message)}</div></div>`;console.error(e)}finally{hideLoading()}
 }
 
@@ -113,6 +116,7 @@ async function renderHome(){
   const [unreviewed,overdue,approvalCount,transactions,schedules]=await Promise.all([api.countTransactions(activeCompany),api.countOverdue(activeCompany),api.countApprovals(),api.listTransactions(activeCompany,{limit:8}),api.listSchedules(activeCompany,{fromDate:from,toDate:to})]);
   const connectionNeeded=schedules.filter(s=>s.status==='planned').length;
   document.getElementById('content').innerHTML=pageHeader('오늘은 3가지만 확인하세요',`${activeCompanyName()} 기준으로 미확인 거래, 예정과 실적 연결, 기한 경과 항목을 모았습니다.`,`<button class="btn btn-primary" data-go="bank_upload">은행 파일 올리기</button>`)+`
+  <section class="panel"><h2>오늘 처리 순서</h2><div class="decision-controls">${[['bank_upload','1. 은행 파일 올리기'],['transactions','2. 분류 확인완료'],['accounts','3. MMT 잔액 확인'],['schedules','4. 예정 일괄 입력'],['decision','5. 대표 보고 확인']].filter(([p])=>canPage(p)).map(([p,l])=>`<button class="btn btn-secondary" data-go="${p}">${l}</button>`).join('')}</div><p>은행거래는 파일로, MMT는 잔액만, 예정은 엑셀에서 복사해 등록합니다.</p></section>
   <div class="grid grid-4"><div class="kpi-card"><div class="kpi-label">거래 분류 확인</div><div class="kpi-value">${unreviewed}건</div><div class="kpi-sub">미확인 은행거래</div></div><div class="kpi-card"><div class="kpi-label">예정과 실적 연결</div><div class="kpi-value">${connectionNeeded}건</div><div class="kpi-sub">연결 가능한 예정항목</div></div><div class="kpi-card"><div class="kpi-label">기한 지난 일정</div><div class="kpi-value ${overdue?'negative':''}">${overdue}건</div><div class="kpi-sub">입금·지급일 확인 필요</div></div><div class="kpi-card"><div class="kpi-label">내 결재 대기</div><div class="kpi-value">${approvalCount}건</div><div class="kpi-sub">승인 또는 반려 필요</div></div></div>
   <div class="grid grid-2" style="margin-top:16px"><section class="panel"><div class="panel-header"><div><h2 class="panel-title">확인이 필요한 거래</h2><div class="panel-sub">추천 분류를 확인한 뒤 저장합니다.</div></div><button class="btn btn-secondary btn-sm" data-go="transactions">전체 보기</button></div><div class="table-wrap"><table><thead><tr><th>일시</th><th>거래처·내용</th><th>입금</th><th>출금</th><th>상태</th></tr></thead><tbody>${transactions.length?transactions.map(t=>`<tr><td>${fmtDateTime(t.transaction_at)}</td><td>${esc(t.counterparty||t.bank_summary)}</td><td class="amount-in">${t.inflow?money(t.inflow):'-'}</td><td class="amount-out">${t.outflow?money(t.outflow):'-'}</td><td>${badge(t.classification_status)}</td></tr>`).join(''):emptyRow(5)}</tbody></table></div></section>
   <section class="panel"><div class="panel-header"><div><h2 class="panel-title">입금·지급 예정</h2><div class="panel-sub">오늘 기준 전후 일정입니다.</div></div><button class="btn btn-secondary btn-sm" data-go="schedules">일정 관리</button></div><div class="timeline">${schedules.length?schedules.slice(0,8).map(s=>`<div class="timeline-item"><div class="timeline-date">${fmtDate(s.due_date)}</div><div><b>${esc(s.counterparty||s.description)}</b><div class="small muted">${directionLabel(s.direction)} · ${priorityLabel(s.priority)}</div></div><div class="timeline-value ${s.direction==='receipt'?'positive':'negative'}">${money(s.amount)}</div></div>`).join(''):'<div class="table-empty">등록된 일정이 없습니다.</div>'}</div></section></div>
@@ -190,11 +194,12 @@ async function renderTransactions(){return renderTransactionPanel({api,companyId
 async function renderSchedules(){
   const range=scheduleRange||{fromDate:addDays(isoDate(),-90),toDate:addDays(isoDate(),180)};
   const [rows,people]=await Promise.all([api.listSchedules(activeCompany,range),api.listProfiles()]);
-  document.getElementById('content').innerHTML=pageHeader('입금·지급 예정','예정일과 실제 거래를 연결하고, 반복 일정을 관리합니다.',`<button class="btn btn-secondary" id="scheduleExport">엑셀 다운로드</button><button class="btn btn-secondary" id="uploadPlan">자금계획서 업로드</button><button class="btn btn-primary" id="addSchedule">일정 추가</button>`)+`<section class="panel"><div class="filter-bar"><div class="field"><label>조회 시작일</label><input id="scheduleFrom" type="date" value="${range.fromDate}"></div><div class="field"><label>조회 종료일</label><input id="scheduleTo" type="date" value="${range.toDate}"></div><button class="btn btn-secondary" id="filterSchedules">조회</button><button class="btn btn-danger" id="deleteSelectedSchedules">선택 일정 삭제</button></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="scheduleAll"></th><th>예정일</th><th>구분</th><th>거래처·내용</th><th>금액</th><th>확률</th><th>우선순위</th><th>상태</th><th>담당</th><th>관리</th></tr></thead><tbody>${rows.length?rows.map(s=>`<tr><td><input type="checkbox" class="schedule-check" value="${s.id}"></td><td>${fmtDate(s.due_date)}</td><td>${badge(s.direction,s.direction==='receipt'?'입금':s.direction==='payment'?'지급':'이체')}</td><td><b>${esc(s.counterparty||'')}</b><div class="small muted">${esc(s.description||'')}</div></td><td class="${s.direction==='receipt'?'amount-in':'amount-out'}">${money(s.amount)}</td><td>${s.direction==='receipt'?pct(s.probability):'-'}</td><td>${priorityLabel(s.priority)}</td><td>${badge(s.status)}</td><td>${esc(s.owner?.full_name|| (s.owner_id===profile.id?'나':'-'))}</td><td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-edit-sch="${s.id}">수정</button><button class="btn btn-danger btn-sm" data-del-sch="${s.id}">삭제</button><button class="btn btn-secondary btn-sm" data-history="${s.id}">이력</button></div></td></tr>`).join(''):emptyRow(9)}</tbody></table></div></section>`;
+  document.getElementById('content').innerHTML=pageHeader('입금·지급 예정','예정일과 실제 거래를 연결하고, 반복 일정을 관리합니다.',`<button class="btn btn-secondary" id="scheduleExport">엑셀 다운로드</button><button class="btn btn-secondary" id="pasteSchedules">엑셀 붙여넣기</button><button class="btn btn-secondary" id="uploadPlan">자금계획서 업로드</button><button class="btn btn-primary" id="addSchedule">일정 추가</button>`)+`<section class="panel"><div class="filter-bar"><div class="field"><label>조회 시작일</label><input id="scheduleFrom" type="date" value="${range.fromDate}"></div><div class="field"><label>조회 종료일</label><input id="scheduleTo" type="date" value="${range.toDate}"></div><button class="btn btn-secondary" id="filterSchedules">조회</button><button class="btn btn-danger" id="deleteSelectedSchedules">선택 일정 삭제</button></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="scheduleAll"></th><th>예정일</th><th>구분</th><th>거래처·내용</th><th>금액</th><th>확률</th><th>우선순위</th><th>상태</th><th>담당</th><th>관리</th></tr></thead><tbody>${rows.length?rows.map(s=>`<tr><td><input type="checkbox" class="schedule-check" value="${s.id}"></td><td>${fmtDate(s.due_date)}</td><td>${badge(s.direction,s.direction==='receipt'?'입금':s.direction==='payment'?'지급':'이체')}</td><td><b>${esc(s.counterparty||'')}</b><div class="small muted">${esc(s.description||'')}</div></td><td class="${s.direction==='receipt'?'amount-in':'amount-out'}">${money(s.amount)}</td><td>${s.direction==='receipt'?pct(s.probability):'-'}</td><td>${priorityLabel(s.priority)}</td><td>${badge(s.status)}</td><td>${esc(s.owner?.full_name|| (s.owner_id===profile.id?'나':'-'))}</td><td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-edit-sch="${s.id}">수정</button><button class="btn btn-danger btn-sm" data-del-sch="${s.id}">삭제</button><button class="btn btn-secondary btn-sm" data-history="${s.id}">이력</button></div></td></tr>`).join(''):emptyRow(9)}</tbody></table></div></section>`;
   document.getElementById('scheduleAll').onchange=e=>document.querySelectorAll('.schedule-check').forEach(x=>x.checked=e.target.checked);
   document.getElementById('deleteSelectedSchedules').onclick=async()=>{const ids=[...document.querySelectorAll('.schedule-check:checked')].map(x=>x.value);if(!ids.length)return toast('삭제할 일정을 선택하세요.','warn');if(ids.length>500)return toast('한 번에 500건까지 선택하세요.','warn');if(await confirmDialog({title:'선택 일정 삭제',message:ids.length+'건을 삭제하면 월별 계획도 다음 조회 때 다시 계산됩니다. 실제 거래에 연결된 일정이 포함되면 전체 삭제를 취소합니다.',confirmText:'선택 삭제',danger:true})){try{await api.deleteSchedules(ids);toast(ids.length+'건을 삭제했습니다.');await renderSchedules();}catch(e){toast(e.message,'error',10000);}}};
   document.getElementById('uploadPlan').onclick=()=>navigate('bank_upload');
   document.getElementById('filterSchedules').onclick=()=>{const fromDate=document.getElementById('scheduleFrom').value,toDate=document.getElementById('scheduleTo').value;if(!fromDate||!toDate||fromDate>toDate)return toast('조회 시작일과 종료일을 확인하세요.','warn');scheduleRange={fromDate,toDate};renderSchedules();};
+  document.getElementById('pasteSchedules').onclick=()=>openPasteSchedules({api,companies,companyId:activeCompany,profile,onSaved:renderSchedules});
   document.getElementById('addSchedule').onclick=()=>scheduleModal({},people);document.querySelectorAll('[data-edit-sch]').forEach(b=>b.onclick=()=>scheduleModal(rows.find(x=>x.id===b.dataset.editSch),people));document.querySelectorAll('[data-del-sch]').forEach(b=>b.onclick=async()=>{if(await confirmDialog({title:'일정 삭제',message:'선택한 일정을 삭제하시겠습니까?',confirmText:'삭제',danger:true})){try{await api.deleteSchedules([b.dataset.delSch]);toast('삭제했습니다.');await renderSchedules();}catch(e){toast(e.message,'error');}}});document.querySelectorAll('[data-history]').forEach(b=>b.onclick=()=>showRecordHistory('schedules',b.dataset.history));
   document.getElementById('scheduleExport').onclick=()=>runExport(`입금지급예정_${fileSafe(activeCompanyName())}_${isoDate()}.xlsx`,{'일정':rows.map(s=>({예정일:s.due_date,구분:directionLabel(s.direction),거래처:s.counterparty,내용:s.description,금액:s.amount,입금확률:s.probability,우선순위:priorityLabel(s.priority),상태:STATUS_LABELS[s.status],메모:s.memo}))});
 }
