@@ -6,7 +6,7 @@ export async function applyBankBalance(api,accountId,{allowPrompt=true}={}) {
     const confirmed=await confirmDialog({title:'은행자료 잔액 반영',message:`이 계좌에 저장된 최신 은행 거래는 ${fmtDateTime(result.at)}이며 잔액은 ${money(result.balance)}입니다. 계좌 잔액과 기준일을 이 거래에 맞추시겠습니까?`,confirmText:'은행자료 잔액 적용'});
     if(confirmed)result=await api.rpc('reconcile_account',{p_id:accountId,p_force:true});
   }
-  const messages={updated:'은행자료의 최신 잔액을 반영했습니다.',older:'거래는 저장되었습니다. 계좌 잔액은 잔액 반영 버튼에서 확인하세요.',no_data:'이 계좌에 잔액이 포함된 은행 거래가 없습니다.',ambiguous:'같은 최신 시각에 다른 잔액이 있습니다. 은행 원본을 확인하세요.'};
+  const messages={updated:'은행자료의 최신 잔액을 반영했습니다.',older:'거래는 저장되었습니다. 계좌 잔액은 잔액 반영 버튼에서 확인하세요.',no_data:'이 계좌에 잔액이 포함된 은행 거래가 없습니다.',ambiguous:'같은 시각의 거래 순서를 확정하지 못해 잔액을 유지했습니다. 원본 거래를 확인하세요.'};
   toast(messages[result.status]||'잔액 반영 결과를 확인하세요.',result.status==='ambiguous'?'warn':'info');
   return result;
 }

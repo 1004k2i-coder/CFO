@@ -1,9 +1,9 @@
 {
-  "version": "2.8.8",
-  "previous_version": "2.8.7",
+  "version": "2.8.9",
+  "previous_version": "2.8.8",
   "package_type": "update",
   "config_included": false,
-  "sql_required": false,
+  "sql_required": true,
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -15,7 +15,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "1af69dfdd8bfd01da2b9f2ae50635aa7363658c441b992f143734be619cd0c48"
+      "sha256": "78be9910d4c1eff1186000db6085ae7bb128ab43a5ca5185db900a6f752fcf7a"
     },
     {
       "path": "HOTFIX_2_2_1.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "3454bda024a3650e926800074f4b9e96e7366909c6afc5ea59681eb193d7f794"
+      "sha256": "8765dcfcb3a693c4e7525b42ef1fdf8f23eebb7bff8c7222d65ea276e0697a1c"
     },
     {
       "path": "UPDATE_GUIDE.md",
@@ -83,11 +83,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "68cfe086d914eede040e75ef3691e74edc0ed0bafa5a1a87f63f60b4f63a5367"
+      "sha256": "356af2e2eed8b70ef6229babc0bd394032c916deeb1025c71efc82c446ec059e"
     },
     {
       "path": "package.json",
-      "sha256": "492ada3c8302ccc68aa0719c6870fc964e51c70f576eab218325b6434430afea"
+      "sha256": "26ecebf037a7b6103d02f3877de2a820cc994c88d7161ba4f8feeaf241a910ac"
     },
     {
       "path": "public/assets/app.css",
@@ -95,7 +95,7 @@
     },
     {
       "path": "public/assets/js/account-actions.js",
-      "sha256": "fe32db785f2e3b3b84fa7803e6ef6b6c52e3ebf439a2ec0d0f2f3168904da180"
+      "sha256": "10ecfddf5c73127bcbef57521414e3409f9a656e01104422c2fa913b915cf054"
     },
     {
       "path": "public/assets/js/actuals.js",
@@ -199,7 +199,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "a0552251435ae19bf0ef323e553d5058479097b7e7c95213c7d8224236612e2a"
+      "sha256": "75b0d2a34bb57e1f9104413af91de46214f9e74d14a30c5f838f5f4923e2f189"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -235,11 +235,11 @@
     },
     {
       "path": "supabase/APPLY_UPDATE.sql",
-      "sha256": "f350f4402e1db411dbe721decee7aea5cfb5a32997a1e468362aa354c92a5071"
+      "sha256": "179fee7327aef66419b432f0f631dcd0ff6d044f971eaa05f794db655ce48118"
     },
     {
       "path": "supabase/INSTALL_ALL.sql",
-      "sha256": "a512a1772d736fa570fae0ddcd560c8cace2a48d01dd0670b40629e87e869486"
+      "sha256": "3266c23ad0966d004f4f359cea6b4691c0374dea553bf03f01d11b1fe800b5c9"
     },
     {
       "path": "supabase/UPDATE_2_1.sql",
@@ -251,7 +251,7 @@
     },
     {
       "path": "supabase/UPDATE_2_5.sql",
-      "sha256": "b8eb7eeffac95b2d9a484fd9a1e8f9744b4ae5de57fb5df50ac0e00a1408e98b"
+      "sha256": "0827e4f465dd4a7c0dcb7adeb9872cba17b583520a25505829dd0c02ab51e183"
     },
     {
       "path": "supabase/UPDATE_2_6.sql",
@@ -260,6 +260,10 @@
     {
       "path": "supabase/UPDATE_2_7.sql",
       "sha256": "3fc8762b026e5fd8efa5d1be69334ba22ee6fe2d19b594b8d394881d7c65566d"
+    },
+    {
+      "path": "supabase/UPDATE_2_8_9.sql",
+      "sha256": "e0497716bec53f99f01bfd389a333ffdd1ff2e3f2f93d15d14d96709bedb60a7"
     },
     {
       "path": "tests/balance-freshness.test.mjs",

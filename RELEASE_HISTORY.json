@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.8.9",
+    "date": "2026-12-15",
+    "sql_required": true,
+    "changes": [
+      "동일 시각 거래 잔액 검산 후 반영"
+    ]
+  },
+  {
     "version": "2.8.8",
     "date": "2026-12-15",
     "sql_required": false,
