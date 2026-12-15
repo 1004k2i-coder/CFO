@@ -4,10 +4,10 @@ import {suggestCategory} from './classification.js';
 const key=v=>clean(v).normalize('NFKC').replace(/\s+/g,'').replace(/\(원\)/g,'');
 const aliases={
   date:['거래일시','거래일자','거래일','일시'],time:['거래시간'],
-  inflow:['입금액','입금금액','입금','맡기신금액'],outflow:['출금액','출금금액','출금','찾으신금액','지급금액'],
+  inflow:['입금액','입금금액','입금','맡기신금액'],outflow:['출금액','출금금액','출금','찾으신금액','지급금액','지급'],
   balance:['잔액','거래후잔액','거래후잔고','잔고'],
   summary:['적요','거래내용','거래종류','거래구분'],
-  counterparty:['내용','거래기록사항','상대계좌예금주명','거래내용','적요','비고'],
+  counterparty:['기재내용','내용','거래기록사항','상대계좌예금주명','거래내용','적요','비고'],
   branch:['거래점명','거래점','취급점','상대은행'],code:['입금인코드','CMS코드'],
 };
 const total=v=>/^(합계|총계|소계|총합계|입금합계|출금합계)$/.test(key(v));
@@ -65,7 +65,7 @@ export async function parseBankSheet(rows,{categories=[],sheetName='',date1904=f
   for(let i=index+1;i<rows.length;i++){
     const r=rows[i]||[];if(r.every(blank))continue;
     const dateValue=get(r,'date'),prefix=r.slice(0,map.date+1);
-    if(prefix.some(total)||key(dateValue)===headers[map.date]){excluded++;continue;}
+    if(/^총[\d,]+건$/.test(key(dateValue))||prefix.some(total)||key(dateValue)===headers[map.date]){excluded++;continue;}
     // 날짜가 없는 설명행은 제외하되 금액이 있는 행은 누락시키지 않고 오류를 알립니다.
     if(blank(dateValue)&&blank(get(r,'inflow'))&&blank(get(r,'outflow'))){excluded++;continue;}
     try{
@@ -88,7 +88,18 @@ export async function parseBankSheet(rows,{categories=[],sheetName='',date1904=f
   }
   if(issues.length)throw new Error(`파일을 저장하지 않았습니다. ${issues.length}개 행을 확인하세요. ${issues.slice(0,8).map(x=>`${x.sheet} ${x.row}행: ${x.message}`).join(' / ')}`);
   if(!items.length)throw new Error('가져올 은행 거래가 없습니다. 제목·합계·빈 행을 제외한 실제 거래를 확인하세요.');
-  return {rows:items,preview:items.slice(0,100),summary:{total:items.length,inflow:items.reduce((s,x)=>s+x.inflow,0),outflow:items.reduce((s,x)=>s+x.outflow,0),excluded,headerRows:index+1,sheet:sheetName}};
+  const meta=rows.slice(0,index).flat().join(' ');
+  const woori=/우리\s*은행/.test(meta)&&headers.includes('기재내용')&&headers.includes('지급');
+  const account=woori?(meta.match(/계좌번호\s*[:：]?\s*([\d-]+)/)?.[1]||'').replace(/-/g,''):'';
+  // 같은 초의 거래도 잔액이 순서대로 이어지는 경우에만 마지막 잔액을 안내합니다.
+  const follows=(a,b)=>a.transaction_at<=b.transaction_at&&a.balance!=null&&b.balance!=null&&a.balance+b.inflow-b.outflow===b.balance;
+  let closing=null;
+  if(woori){
+    const desc=items.every((r,i)=>!i||follows(r,items[i-1]));
+    const asc=items.every((r,i)=>!i||follows(items[i-1],r));
+    if(items.length===1||asc!==desc)closing=(desc?items[0]:items.at(-1)).balance;
+  }
+  return {rows:items,preview:items.slice(0,100),summary:{...(woori?{woori,account,closing}:{}),total:items.length,inflow:items.reduce((s,x)=>s+x.inflow,0),outflow:items.reduce((s,x)=>s+x.outflow,0),excluded,headerRows:index+1,sheet:sheetName}};
 }
 
 export function findPlanTitle(rows){

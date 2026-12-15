@@ -1,6 +1,6 @@
 {
-  "version": "2.8.7",
-  "previous_version": "2.8.6",
+  "version": "2.8.8",
+  "previous_version": "2.8.7",
   "package_type": "update",
   "config_included": false,
   "sql_required": false,
@@ -15,7 +15,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "51d2424076b61b463440e4c3871cec56a5d7c58c2f20dcb88e5c342c0488556a"
+      "sha256": "1af69dfdd8bfd01da2b9f2ae50635aa7363658c441b992f143734be619cd0c48"
     },
     {
       "path": "HOTFIX_2_2_1.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "520dd12a0038a791046d7cbcec730fbfd993ca2db57f6ac7ebbbbe0cd54b0a84"
+      "sha256": "3454bda024a3650e926800074f4b9e96e7366909c6afc5ea59681eb193d7f794"
     },
     {
       "path": "UPDATE_GUIDE.md",
@@ -44,18 +44,6 @@
     {
       "path": "UPDATE_V283.md",
       "sha256": "08fd9cf5ca8485c57d8435e594c07a4a174a7e70c72c480a39e09ba71b223837"
-    },
-    {
-      "path": "UPDATE_V284.md",
-      "sha256": "1fa7413de017de1b2ab4b861214c709e6b2b2e476a0710cd358d99b3dcfcc855"
-    },
-    {
-      "path": "UPDATE_V285.md",
-      "sha256": "cf15dd53a3d145f0b5d1e7a3c836541b9e7b703ba00479e872f260d8e936f98d"
-    },
-    {
-      "path": "UPDATE_V286.md",
-      "sha256": "288d0c4e558b902a99141cdb7924ade49df41b81736cba56b73d63c11d0e215a"
     },
     {
       "path": "UPDATE_V287.md",
@@ -95,11 +83,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "1aa037cbf9bdff361490d495467c491c22c675b73f4a6bba6b1a2d869392cbab"
+      "sha256": "68cfe086d914eede040e75ef3691e74edc0ed0bafa5a1a87f63f60b4f63a5367"
     },
     {
       "path": "package.json",
-      "sha256": "76e8328a782009b68cd22ae3c9e558e68a238f1a7fe35b20bb33162ac8468344"
+      "sha256": "492ada3c8302ccc68aa0719c6870fc964e51c70f576eab218325b6434430afea"
     },
     {
       "path": "public/assets/app.css",
@@ -119,7 +107,7 @@
     },
     {
       "path": "public/assets/js/app.js",
-      "sha256": "cfcb59891fa4cdab6b126f2a613353f3ea935483b9ab40cfce56b04da5614fcf"
+      "sha256": "fe497fab08cb33966d5928e1db54cb2a5d05eb68825493309724e34cdfde39ae"
     },
     {
       "path": "public/assets/js/balance-freshness.js",
@@ -155,7 +143,7 @@
     },
     {
       "path": "public/assets/js/excel.js",
-      "sha256": "d15d67bc62564e5fd21d9915bb9e7b8a48f267aec13c711bfe177d20799de374"
+      "sha256": "6940145442631543d5e4d87271ff3ec816bc1d479145a2e8f0aa281b32410881"
     },
     {
       "path": "public/assets/js/expense-pie.js",
@@ -171,7 +159,7 @@
     },
     {
       "path": "public/assets/js/import-parsers.js",
-      "sha256": "ba5bd4b1ebf19b5af912ccda0bd86c33453e835948c939a26de69229c7bfde08"
+      "sha256": "8c33eb5460d56ce5191fb164abe74d0da82e8573ab02fabe161415b798ba1d2e"
     },
     {
       "path": "public/assets/js/liquidity-review.js",
@@ -211,7 +199,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "b0e62b9e88bb249cdc54bdb83ac75e2136ee8709db35a20fc6da4575d520222d"
+      "sha256": "a0552251435ae19bf0ef323e553d5058479097b7e7c95213c7d8224236612e2a"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -344,6 +332,10 @@
     {
       "path": "tests/v276.test.mjs",
       "sha256": "bd4ab5722709a8c1b055fa6221ae37e5d8f72fe027a937e31ab5582c43444201"
+    },
+    {
+      "path": "tests/woori.test.mjs",
+      "sha256": "9f8ff0e43a97725dfc5901f68855cf5243c4d07a7ed92369d5989be6e6eb3e42"
     }
   ]
 }
