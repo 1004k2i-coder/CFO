@@ -170,5 +170,24 @@ console.log('일괄 확인·분류 변경·선택 삭제·환율·신규 연결 
  assert.equal((await q('select count(*)::int n from cash_accounts'))[0].n,count);
  console.log('2.5 작업백업·추가 계좌 제거·잔액 복원·실패 롤백 검증 통과');
 }
+{
+ await db.exec('reset role');
+ const patch=fs.readFileSync(new URL('../supabase/UPDATE_2_9_1.sql',import.meta.url),'utf8');
+ await db.exec(patch);await db.exec(patch);await login(admin,token);
+ const loan={id:crypto.randomUUID(),op:'new',date:'2025-01-01',started:'2024-01-01',principal:300,opening:200,rate:4,payday:10,lender:company,borrower:otherCompany,ref:'검증'};
+ const save=d=>q('select group_record($1)',[d]);
+ const remaining=async()=>Number((await q('select remaining from group_loans where id=$1',[loan.id]))[0].remaining);
+ await save(loan);
+ await assert.rejects(save({...loan,id:crypto.randomUUID()}));
+ const b=(await q('select export_finance_backup() b'))[0].b;
+ assert.equal(b.data.group_loans.length,1);
+ const pay={id:loan.id,op:'pay',rev:1,date:'2025-01-10',amount:50};
+ await assert.rejects(save({...pay,amount:201}));await save(pay);await assert.rejects(save(pay));assert.equal(await remaining(),150);
+ await save({...pay,rev:2,amount:150});assert.equal(await remaining(),0);
+ await q('select restore_finance_backup($1)',[b]);assert.equal(await remaining(),200);
+ await login(staff,other);await assert.rejects(q('delete from group_loans'));
+ await assert.rejects(save({...loan,id:crypto.randomUUID(),ref:'권한검사'}));
+ console.log('관계회사 등록·중복·상환·복원·권한 검증 통과');
+}
 await db.close();
 console.log('데이터베이스 검증 완료');

@@ -1,6 +1,6 @@
 {
-  "version": "2.8.9",
-  "previous_version": "2.8.8",
+  "version": "2.9.1",
+  "previous_version": "2.9.0",
   "package_type": "update",
   "config_included": false,
   "sql_required": true,
@@ -15,7 +15,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "78be9910d4c1eff1186000db6085ae7bb128ab43a5ca5185db900a6f752fcf7a"
+      "sha256": "e47d8dcbe3c81ba23a1a7c703258a645cebfa52065bc307036f71f4fa2046352"
     },
     {
       "path": "HOTFIX_2_2_1.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "RELEASE_HISTORY.json",
-      "sha256": "8765dcfcb3a693c4e7525b42ef1fdf8f23eebb7bff8c7222d65ea276e0697a1c"
+      "sha256": "eed9fcc58b8bfa86a65bb05f2389b9b3cd7f8cdbef0d0b652fc173196f086b97"
     },
     {
       "path": "UPDATE_GUIDE.md",
@@ -48,6 +48,10 @@
     {
       "path": "UPDATE_V287.md",
       "sha256": "085e862432877d61ac025618a78c7b1606a2030d5def2e7fd4f18eb3998795c0"
+    },
+    {
+      "path": "UPDATE_V291.md",
+      "sha256": "3a8ad347262a9a59393b9b8d65e9dff16d04f9f69b3eb0b79abcbff8fed413fa"
     },
     {
       "path": "docs/APPROVAL_V21.md",
@@ -83,11 +87,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "356af2e2eed8b70ef6229babc0bd394032c916deeb1025c71efc82c446ec059e"
+      "sha256": "ba967b5f29ccb73ef90c445f449ef167a5c12c7d9721484f10016ddbd69e6a1f"
     },
     {
       "path": "package.json",
-      "sha256": "26ecebf037a7b6103d02f3877de2a820cc994c88d7161ba4f8feeaf241a910ac"
+      "sha256": "189013e30c9c43976c9b45e1e5d63860ab5b053838e6a97b2ee73751896050a7"
     },
     {
       "path": "public/assets/app.css",
@@ -107,7 +111,7 @@
     },
     {
       "path": "public/assets/js/app.js",
-      "sha256": "fe497fab08cb33966d5928e1db54cb2a5d05eb68825493309724e34cdfde39ae"
+      "sha256": "9f4e6079ea5dd46e8e735e10e2a80e6d4e288d4f63d8d11455b6927b81e75070"
     },
     {
       "path": "public/assets/js/balance-freshness.js",
@@ -154,6 +158,10 @@
       "sha256": "dd7b4bcceec81643a39ca3dd29cc4b4a26160a9e68037934cd7a4a437fc71a3b"
     },
     {
+      "path": "public/assets/js/group-loans.js",
+      "sha256": "f07a7019f44824888d65c0080c6240b31939b0cbb04c0f32ee2c5c8327ab1fec"
+    },
+    {
       "path": "public/assets/js/import-filename.js",
       "sha256": "a4b4e23cb7192db2ee37e634ceac1e01b454b9ef0a6f67e8f05f2abb90f9c616"
     },
@@ -182,6 +190,10 @@
       "sha256": "96ce079ea238449dacc585ca34b1d53e9b4bb72d9fd02bf019646b44f8b7511e"
     },
     {
+      "path": "public/assets/js/product-groups.js",
+      "sha256": "2605b521c2081ee239240554d46cb584c9eef520e81a39375cb3f41046894e86"
+    },
+    {
       "path": "public/assets/js/runtime.js",
       "sha256": "31b1d2ed5344ca5a771f9e027efaf9bdbc3c78008163c47912e806fa07a524ff"
     },
@@ -199,7 +211,7 @@
     },
     {
       "path": "public/assets/js/version.js",
-      "sha256": "75b0d2a34bb57e1f9104413af91de46214f9e74d14a30c5f838f5f4923e2f189"
+      "sha256": "322ce819dc5b4d14330b905c7d51bd180ea299e46de3261f601d377e0f8a3a94"
     },
     {
       "path": "public/icons/icon-192.svg",
@@ -231,15 +243,15 @@
     },
     {
       "path": "scripts/verify-db.mjs",
-      "sha256": "1efd62bdedde5c4233b06b9d2587deeb2ae63b11ecce2c6806801d833b49a65a"
+      "sha256": "f92480a992b0387ff7bba47e2df2007aec2e16a4d894cc9037c4ef4a58eff2fd"
     },
     {
       "path": "supabase/APPLY_UPDATE.sql",
-      "sha256": "179fee7327aef66419b432f0f631dcd0ff6d044f971eaa05f794db655ce48118"
+      "sha256": "308b8c5b2bdba66445a6d71904572a93624b7c12c288db72d3c549899b9b623b"
     },
     {
       "path": "supabase/INSTALL_ALL.sql",
-      "sha256": "3266c23ad0966d004f4f359cea6b4691c0374dea553bf03f01d11b1fe800b5c9"
+      "sha256": "548c56f17a87ea3c8dc74b1eb39b33dc20515ea011f4cd43f3a615f8132ac308"
     },
     {
       "path": "supabase/UPDATE_2_1.sql",
@@ -266,6 +278,10 @@
       "sha256": "e0497716bec53f99f01bfd389a333ffdd1ff2e3f2f93d15d14d96709bedb60a7"
     },
     {
+      "path": "supabase/UPDATE_2_9_1.sql",
+      "sha256": "d7519108b9188c564f28f0213a4071b57013a7f2f69eb2fe63a312a85042842b"
+    },
+    {
       "path": "tests/balance-freshness.test.mjs",
       "sha256": "0e93b6453cb4d2c562f2af3330b60f35297fb904aeb4d96958e4a373c7f2a699"
     },
@@ -282,6 +298,10 @@
       "sha256": "c1bcdd202fea42b39123e842e492603bd9a89127faaaa8f848396fb89e881160"
     },
     {
+      "path": "tests/group-loans.test.mjs",
+      "sha256": "450dc0913dd39f435ecd6775f0e28ccc0e74cb804bd4d039eccf18ee00d333d5"
+    },
+    {
       "path": "tests/import.test.mjs",
       "sha256": "b15100f862fb7cf58fdd3584d28e830f26590a0793afdaffbd097feee2c23139"
     },
@@ -296,6 +316,10 @@
     {
       "path": "tests/plan-sheet-selection.test.mjs",
       "sha256": "d7f6d98faf1e88b3a80e4a7205a7ff2dc2acda00fd33d3446cff6d6291f61dc6"
+    },
+    {
+      "path": "tests/product-groups.test.mjs",
+      "sha256": "d06309d073345e2756b2e0348eae1e2f1a5c86ed21039a4444249775022ad138"
     },
     {
       "path": "tests/schedule-verification.test.mjs",

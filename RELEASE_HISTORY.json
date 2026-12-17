@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.9.1",
+    "date": "2026-12-17",
+    "sql_required": true,
+    "changes": [
+      "관계회사 원화 계약·상환·법인별 잔액·예상 일정·백업"
+    ]
+  },
+  {
+    "version": "2.9.0",
+    "date": "2026-12-17",
+    "sql_required": false,
+    "changes": [
+      "외화상품 분리 및 대출잔액 합계",
+      "상품명과 대출 분류 불일치 안내"
+    ]
+  },
+  {
     "version": "2.8.9",
     "date": "2026-12-15",
     "sql_required": true,
